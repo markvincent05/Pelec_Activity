@@ -1,0 +1,38 @@
+{%extends "base.html"%}
+
+{%block title%}
+<title>Course</title>
+{%endblock%}
+
+{%block content%}
+    <h1>SUBJECTS</h1>
+    <div class="container">
+    {% for x in subject%}
+    <div class="subjects">
+        <ul>
+        <ul>Name_of_Subject:{{x.Name_of_Subject}}</ul>
+        <ul>Time:{{x.Time}}</ul>
+        <ul>Schedule:{{x.Schedule}}</ul>
+        <ul>Prof:{{x.Prof}}</ul>
+        <ul>No_of_Student:{{x.No_of_Student}}</ul>
+
+        </ul>
+    </div>
+    {%endfor%}
+    </div>
+    <form method="POST" novalidate>
+        {% csrf_token %}
+        {% for field in form %}
+            <div class="mb_3">
+                <label>{{field.label}}</label>
+                {{field}}
+                {% if field.errors %}
+                    <div>{{field.errors|striptags}}</div>
+                {% endif %}
+            </div>
+        {% endfor %}
+        <div>
+            <button type="submit">Add</button>
+        </div>
+    </form>
+{%endblock%}

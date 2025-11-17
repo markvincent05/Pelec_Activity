@@ -1,0 +1,17 @@
+{%extends "base.html"%}
+
+{%block title%}
+<title>Login</title>
+{%endblock%}
+
+{%block content%}
+    <form method="POST" novalidate>
+        {% csrf_token %}
+        <div>
+            <h1>LOGIN</h1>
+            {{form.as_p}}
+            <button type="submit">Login</button>
+        </div>
+    </form>
+
+{%endblock%}

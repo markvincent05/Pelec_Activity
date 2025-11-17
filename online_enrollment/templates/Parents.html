@@ -1,0 +1,38 @@
+{%extends "base.html"%}
+
+{%block title%}
+<title>Parents</title>
+{%endblock%}
+
+{%block content%}
+    <h1>PARENTS DETAILS</h1>
+    <div class="container">
+    {% for x in parents%}
+    <div class="parents">
+        <ul>
+        <ul>Name:{{x.Name}}</ul>
+        <ul>Age:{{x.Age}}</ul>
+        <ul>Address:{{x.Address}}</ul>
+        <ul>Occupation:{{x.Occupation}}</ul>
+        <ul>Relations_to_Student:{{x.Relations_to_Student}}</ul>
+        </ul>
+    </div>
+    {%endfor%}
+    </div>
+    <form method="POST" novalidate>
+        {% csrf_token %}
+        {% for field in form %}
+            <div class="mb_3">
+                <label>{{field.label}}</label>
+                {{field}}
+                {% if field.errors %}
+                    <div>{{field.errors|striptags}}</div>
+                {% endif %}
+            </div>
+        {% endfor %}
+        <div>
+            <button type="submit">Add</button>
+        </div>
+    </form>
+
+{%endblock%}
