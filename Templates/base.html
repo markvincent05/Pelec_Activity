@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    {% block title %}
+        <title>Home</title>
+    {% endblock %}
+</head>
+<body class="bg-gray-100">
+    <!-- <nav>
+        <div class="nav-container">
+            <a href="{% url 'students' %}">STUDENT</a>
+            <a href="{% url 'subjects' %}">SUBJECTS</a>
+            <a href="{% url 'teachers' %}">TEACHERS</a>
+            <a href="{% url 'parents' %}">PARENTS_DETAILS</a>
+            <a href="{% url 'courses' %}">COURSES</a>
+        </div>
+    </nav> -->
+    <!-- NAVBAR -->
+    <nav class="bg-white shadow-md px-6 py-4">
+        <div class="flex space-x-6 font-semibold text-blue-600">
+            <a href="{% url 'students' %}" class="hover:text-blue-900">STUDENT</a>
+            <a href="{% url 'subjects' %}" class="hover:text-blue-900">SUBJECTS</a>
+            <a href="{% url 'teachers' %}" class="hover:text-blue-900">TEACHERS</a>
+            <a href="{% url 'parents' %}" class="hover:text-blue-900">PARENTS DETAILS</a>
+            <a href="{% url 'courses' %}" class="hover:text-blue-900">COURSES</a>
+            <a href="{% url 'login' %}" class="hover:text-blue-900">LOGIN</a>
+        </div>
+    </nav>
+    <div class="text-center mt-10">
+        <h1 class="text-4xl font-bold text-gray-800">DashBoard</h1>
+    </div>
+    <div class="content">
+        {%block content%} {%endblock%}
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="text-center mt-12 text-gray-500 pb-4">
+        Enrollment &copy; 2025
+    </footer>
+</body>
+</html>
